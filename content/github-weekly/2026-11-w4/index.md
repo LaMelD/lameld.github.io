@@ -1,121 +1,123 @@
 ---
 title: "2026-11 4주차 GitHub 주간의 프로젝트"
-date: 2026-11-23T14:28:00+09:00
-tags: [github-weekly, github, coding-agents, skills, frontend, code-review]
-description: "이번 주 GitHub 주간 트렌딩 10개 중 9개가 AI 에이전트 관련이었고, 웹 프런트엔드용 에이전트 도구 5개와 에이전트 산출물을 검토하는 plannotator·open-code-review가 눈에 띄었다."
+date: 2026-11-30T10:00:00+09:00
+aliases: ["/github-weekly/2026-11-w5/"]
+tags: [github-weekly, github, coding-agents, personal-agents, code-review, agent-security]
+description: "이번 주 GitHub 주간 트렌딩 10개 중 9개가 지난주와 같았고, 새로 오른 프로젝트는 자기 전용 가상 컴퓨터에서 웹 잡무를 처리하는 n8n의 개인 에이전트 Nod 하나였다."
 ---
 
-> 조사 기준: 2026-11-23 14:29 KST · [GitHub Weekly Trending](https://github.com/trending?since=weekly) · 전체 언어. 주차는 그 달의 몇 번째 월요일인지로 센 것이고 GitHub 공식 주차가 아니다. 주간 Star 증가는 조회 시점 값이며, 저장소를 설치하거나 실행해 보지는 않았다.
+> 조사 기준: 2026-11-30 10:00 KST · [GitHub Weekly Trending](https://github.com/trending?since=weekly) · 전체 언어. 주차는 집계 기간(지난주 월~일)의 월요일이 그 달의 몇 번째 월요일인지로 센 것이고 GitHub 공식 주차가 아니다. 주간 Star 증가는 조회 시점 값이며, 저장소를 설치하거나 실행해 보지는 않았다.
 
 ## 핵심 요약
 
-- **10개 중 9개가 AI 에이전트 관련 프로젝트다.** 예외는 Apple Watch용 HermesEnabler 하나다. 주 언어는 TypeScript가 6개로 가장 많고, Python이 2개, Go와 Objective-C가 1개씩이다.
-- **웹 프런트엔드가 중심이다.** 화면 디자인(stitch-skills), 웹 표준 지식(modern-web-guidance-src), 브라우저 검증(chrome-devtools-mcp), 에이전트와 화면의 연결(ag-ui), 디자인 시스템(astryx)까지 5개가 이 분야다.
-- **에이전트가 만든 것을 검토하는 도구가 두 개 올랐다.** plannotator는 사람이 계획과 코드 변경에 의견을 다는 화면이고, open-code-review는 AI가 코드를 검토하는 명령줄 도구다.
-- **용어:** 스킬(Agent Skills)은 에이전트가 필요할 때 읽는 작업 설명서 묶음(`SKILL.md`와 스크립트)이다. MCP(Model Context Protocol)는 에이전트가 외부 도구와 데이터에 접속하는 규약이다.
+- **목록이 거의 그대로다.** 10개 중 9개가 지난주에도 있었다. 새로 오른 것은 4위 n8n-io/nod 하나이고, 지난주 10위였던 HermesEnabler가 빠졌다. 10개의 주간 Star 증가 합계는 19,459개로 지난주(30,095개)보다 줄었다.
+- **10개 모두 AI 에이전트 관련이다.** TypeScript가 7개, Python 2개, Go 1개다.
+- **에이전트에게 실제 행동을 맡기는 도구가 눈에 띈다.** Nod는 웹사이트에서 결제·해지 같은 일을 대신하고, plannotator에는 에이전트가 PR을 병합까지 끌고 가는 기능이 들어왔다. 둘 다 사람 승인이나 별도 설정을 거친다.
+- **용어:** 개인 에이전트(personal agent)는 코드가 아니라 메일·일정·웹사이트 같은 일상 업무를 처리하는 AI 에이전트다. 재현율(recall)은 실제 결함 중 도구가 찾아낸 비율이고, 정밀도(precision)는 도구가 낸 지적 중 맞은 비율이다.
 
 ## GitHub 주간 인기 프로젝트 TOP 10
 
 | 순위 | 프로젝트 | 주간 Star 증가 | 핵심 기능 요약 |
 |---|---|---|---|
-| 1 | [backnotprop/plannotator](https://github.com/backnotprop/plannotator) | +2,815 | 에이전트의 계획·문서·diff에 브라우저에서 의견을 달아 돌려보내는 로컬 검토 도구 |
-| 2 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | +2,683 | Google의 AI 디자인 도구 Stitch를 코딩 에이전트에서 다루는 스킬 모음 |
-| 3 | [GoogleChrome/modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src) | +3,575 | 최신 웹 표준 사용법과 브라우저 호환 정보를 에이전트에 넣어 주는 스킬의 원본 저장소 |
-| 4 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | +3,700 | 규칙 기반 파이프라인과 LLM 에이전트를 섞어 줄 단위 의견을 내는 AI 코드 리뷰 CLI |
-| 5 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | +4,731 | Reddit·X·YouTube·HN 등에서 최근 30일의 반응을 모아 요약하는 리서치 스킬 |
-| 6 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | +2,268 | 에이전트가 실제 Chrome을 조작하고 성능·네트워크·콘솔을 분석하게 하는 MCP 서버와 CLI |
-| 7 | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | +2,616 | 개인 투자자의 시장 점검·위험 관리·매매 기록 절차를 돕는 Claude 스킬 모음 |
-| 8 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | +3,620 | 에이전트와 사용자 앱을 이벤트로 잇는 개방형 프로토콜. 1.0 명세 공개 |
-| 9 | [meta/astryx](https://github.com/meta/astryx) | +3,626 | 사람과 에이전트가 같은 CLI와 문서를 쓰는 Meta의 React 디자인 시스템(베타) |
-| 10 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) | +461 | 일반 Apple Watch에서 Hermès 시계 화면을 켜는 비공식 앱 |
+| 1 | [backnotprop/plannotator](https://github.com/backnotprop/plannotator) | +1,370 | 에이전트의 계획·문서·diff에 의견을 달아 돌려보내는 로컬 검토 도구 (지난주에도 등장) |
+| 2 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | +2,387 | Google의 AI 디자인 도구 Stitch를 코딩 에이전트에서 다루는 스킬 모음 (지난주에도 등장) |
+| 3 | [GoogleChrome/modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src) | +1,662 | 최신 웹 표준 사용법을 에이전트에 넣어 주는 스킬의 원본 저장소 (지난주에도 등장) |
+| 4 | [n8n-io/nod](https://github.com/n8n-io/nod) | +2,065 | 전용 가상 머신 안의 브라우저로 웹 잡무를 처리하고 행동 전에 묻는 개인 에이전트 앱 |
+| 5 | [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | +1,958 | 규칙 기반 단계와 LLM 하위 에이전트를 섞어 줄 단위 의견을 내는 코드 리뷰 CLI (지난주에도 등장) |
+| 6 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | +4,898 | Reddit·X·YouTube·HN 등에서 최근 30일의 반응을 모아 요약하는 리서치 스킬 (지난주에도 등장) |
+| 7 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | +1,061 | 에이전트가 실제 Chrome을 조작하고 성능·네트워크·콘솔을 분석하게 하는 MCP 서버와 CLI (지난주에도 등장) |
+| 8 | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | +1,220 | 개인 투자자의 시장 점검·위험 관리·매매 기록 절차를 돕는 Claude 스킬 모음 (지난주에도 등장) |
+| 9 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | +1,035 | 에이전트와 사용자 앱을 이벤트로 잇는 개방형 프로토콜 (지난주에도 등장) |
+| 10 | [meta/astryx](https://github.com/meta/astryx) | +1,803 | 사람과 에이전트가 같은 CLI와 문서를 쓰는 Meta의 React 디자인 시스템(베타) (지난주에도 등장) |
 
-순위는 Star 증가 순이 아니라 트렌딩 페이지의 노출 순서다. 10개 중 증가 폭이 가장 큰 것은 5위다.
+순위는 Star 증가 순이 아니라 트렌딩 페이지의 노출 순서다. 증가 폭이 가장 큰 것은 6위다.
 
 ## 이번 주 가장 주목할 프로젝트
 
-### 1. backnotprop/plannotator
+1~3위는 지난주에 상세히 다뤘고 그 뒤 변경이 작은 기능 추가와 수정에 그쳐, 이번 주에는 4~6위를 다룬다.
 
-**에이전트의 계획과 코드 변경을 사람이 보고 고칠 점을 돌려보내는 검토 화면이다.**
+### 1. n8n-io/nod
 
-plannotator는 코딩 에이전트에 플러그인이나 훅으로 붙는 로컬 브라우저 앱이다. 에이전트가 계획을 내거나 작업을 마치면 화면이 열리고, 사용자가 단 의견이 에이전트 세션으로 돌아간다. README가 밝힌 지원 대상은 Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode 등 10종이다. 2025년 12월에 만들어졌고 총 Star는 약 1만 4,500개다.
+**전용 가상 컴퓨터의 브라우저로 웹 잡무를 대신하고, 요청 범위 밖의 행동은 먼저 묻는 개인 에이전트다.**
 
-**주요 특징**
-
-- **계획 검토:** Claude Code에서는 계획 모드를 끝낼 때 훅이 실행돼 계획이 브라우저에 뜬다. 거절하면 의견이 에이전트로 가고, 고친 계획은 이전과의 차이로 보여 준다.
-- **코드 리뷰:** 커밋 전 변경, GitHub PR, GitLab MR을 같은 화면에서 본다. 큰 변경은 에이전트가 중요한 순서로 장을 나누는 '가이드 리뷰'로 볼 수 있다. v0.29.0(11-18)에서 리뷰 창을 새로 만들었다.
-- **Inbox:** 여러 에이전트의 질문과 파일을 한 창에 모은다. [v0.29.2](https://github.com/backnotprop/plannotator/releases/tag/v0.29.2)(11-22)에는 에이전트가 낸 명령을 사람이 눌러 실행하는 카드와, 에이전트에는 이름만 알려 주는 비밀값 입력이 들어갔다.
-
-**활용 가능성:** 에이전트를 여러 개 돌려 터미널에서 계획을 읽기 벅찬 사람에게 맞는다. 작은 수정 위주라면 에이전트의 기본 계획 모드나 PR 화면으로 충분하다. 주의할 점은 셋이다. 원격 모드는 로그인 없이 `0.0.0.0`에서 포트를 연다. [개인정보 정책](https://plannotator.ai/privacy)에 따르면 도구별로 하루 한 번 익명 핑을 보내며 `NO_ANON_PING=1`로 끈다. 11-16~22(UTC) 사이에만 릴리스가 5번 나와 버전을 고정하는 편이 낫다.
-
-**GitHub:** <https://github.com/backnotprop/plannotator>
-
-### 2. google-labs-code/stitch-skills
-
-**글이나 기존 코드로 화면 디자인을 만들고 다시 코드로 옮기는 일을 에이전트에 맡기는 스킬 묶음이다.**
-
-Stitch는 Google의 AI 화면 디자인 도구다. 이 저장소는 에이전트가 Stitch의 MCP 서버를 다루는 절차를 스킬로 정리했다. 디자인 6개, 빌드 5개, 유틸리티 5개를 세 플러그인으로 나눴다. README는 Codex, Antigravity, Gemini CLI, Claude Code, Cursor, OpenCode(수동 설치)와 호환된다고 안내하며, Google이 공식 지원하는 제품은 아니라고 밝힌다.
+워크플로 자동화 도구 n8n을 만든 팀의 데스크톱 앱이고, README는 n8n의 AI Assistant와는 별개라고 밝힌다. 문서에 따르면 Mac에서는 Ubuntu 가상 머신 안의 Docker로 작업 공간과 Chromium 브라우저를 따로 돌리고, Windows는 WSL 2를 쓴다. 2026년 9월에 만들어졌고 총 Star는 약 5,250개다. README가 밝힌 상태는 "research preview"다.
 
 **주요 특징**
 
-- **양방향 변환:** 기존 프런트엔드에서 HTML과 디자인 규칙을 뽑아 Stitch에 올리고(`code-to-design`), Stitch 화면을 React나 React Native 컴포넌트로 옮긴다.
-- **`DESIGN.md` 중심:** 디자인 규칙을 마크다운 파일로 뽑아 Stitch에 올리고 여러 화면에 적용한다.
-- **검증 단계:** React 변환 스킬은 단계마다 통과 조건을 두고 구문 트리(AST) 기반 검사를 돌린다. 11월 20일(UTC)에는 Tailwind 4 설정 인식과 하드코딩 색상 검사 수정이 병합됐다.
+- **모델 선택:** README에 따르면 OpenAI·Anthropic·Gemini 등의 API나 ChatGPT Plus·Pro 계정을 쓴다. Ollama 같은 로컬 모델은 도구 호출과 64k 이상의 컨텍스트가 필요하다.
+- **승인 검사:** 무언가를 바꿀 수 있는 동작마다 서버가 모델 기반 검사를 돌린다. 요청한 결과에 필요한 단계는 진행하고 그 밖의 일은 승인을 기다린다. 검사에는 기본적으로 사용자가 고른 모델을 가장 낮은 추론 설정으로 쓴다.
+- **비밀값 분리:** 모델 공급자 키는 작업 공간과 브라우저 밖에 둔다. Vault는 비밀번호·카드 번호를 서버가 페이지에 직접 입력해 모델이 값을 받지 않는다. [v0.10.0](https://github.com/n8n-io/nod/releases/tag/nod-v0.10.0)(11-27)부터는 로그인을 유지하는 브라우저 하나를 작업별 탭으로 나눠 쓴다.
 
-**활용 가능성:** 시안 없이 시작하는 작은 팀이나 빠른 시제품에 맞는다. 디자인 원본이 다른 도구에 있다면 그 도구의 에이전트 연동을 먼저 본다. [`upload-to-stitch` 스킬](https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-design/skills/upload-to-stitch/SKILL.md)은 `~/.claude.json` 같은 설정 파일에서 API 키를 찾아 명령 인자로 넘기게 한다. 키가 대화 기록이나 프로세스 목록에 남을 수 있어 전용 키를 쓰는 편이 안전하다. 업로드 전에 사용자 확인을 받는 단계는 들어 있다. 정식 릴리스는 5월의 v1.0이 마지막이다.
+**활용 가능성:** 청구서 확인이나 구독 해지 같은 반복 웹 잡무를 맡기려는 개인에게 맞는다. 절차가 정해진 업무라면 n8n 워크플로가 대안이다. 사용 정보 수집이 기본으로 켜져 있어 `NOD_ANALYTICS_ENABLED=false`나 설정에서 끈다. [개인정보 문서](https://github.com/n8n-io/nod/blob/main/docs/src/content/docs/trust/privacy.md)에 따르면 기본 앱 연결은 Composio를 거치고, Composio가 호출 내용을 최대 1년 보관할 수 있다. README의 "226개 과제 98% 완료"는 자체 모의 환경 결과이고 README도 보장이 아니라고 밝힌다. 모델이 약 이름을 바꾸고 없는 회의를 지어냈다는 [이슈 #1509](https://github.com/n8n-io/nod/issues/1509)도 열려 있다.
 
-**GitHub:** <https://github.com/google-labs-code/stitch-skills>
+**GitHub:** <https://github.com/n8n-io/nod>
 
-### 3. GoogleChrome/modern-web-guidance-src
+### 2. alibaba/open-code-review
 
-**코딩 에이전트가 낡은 웹 코드 대신 최신 표준 기능을 쓰도록 이끄는 안내서 묶음이다.**
+**리뷰 대상 선별과 줄 번호 매칭은 코드로 하고, 실제 검토는 LLM 하위 에이전트에 맡기는 코드 리뷰 CLI다.**
 
-이 저장소는 스킬을 만들고 평가하는 원본이고, 설치 대상은 배포용 저장소 [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)다. 에이전트가 웹 작업을 만나면 CLI로 안내서를 검색해 필요한 것만 읽는다. 11월 10일 1.0이 나왔고, [Chrome 블로그](https://developer.chrome.com/blog/modern-web-guidance-v1)에 따르면 Firefox와 Edge도 참여하는 공동 프로젝트가 됐다. 1.0 릴리스 노트는 안내서 203개로 웹 기능 250개를 다룬다고 적었다.
+Alibaba의 사내 AI 코드 리뷰 도구를 공개한 것이다. README에 따르면 지난 2년간 사내 개발자 수만 명이 썼다. Go로 작성됐고 총 Star는 약 5만 7천 개다. 지난주 목록에도 있었지만 상세히 다루지 않았다.
 
 **주요 특징**
 
-- **오프라인 검색:** README에 따르면 임베딩 모델과 BM25(단어 빈도 기반 검색)를 내 컴퓨터에서 돌려 안내서를 찾는다. API 키가 필요 없다.
-- **기존 코드 점검:** `legacy-scan`이 낡은 패턴을 찾아 대체 안내서와 연결한다. 릴리스 노트에 따르면 이 규칙이 있는 안내서는 아직 20% 정도다.
-- **공개 평가:** README의 11월 8일 평가에서 검사 통과율은 에이전트별로 54~58%에서 82~94%로 올랐다. 프로젝트가 직접 만든 과제로 잰 값이다.
+- **역할 분담:** 바이너리·`.env`·테스트 파일 걸러내기, 파일별 규칙 배정, 의견을 diff 줄 번호에 맞추는 일은 코드가 한다. 관련 파일을 최대 10개씩 묶는 일은 아키텍처 문서상 LLM 호출 한 번으로, README가 '결정적 단계'로 소개한 것과 다르다. 70개 규칙 파일은 모델에게 주는 점검 목록이지 정적 분석기가 아니다.
+- **위임 모드:** `ocr delegate`는 파일 목록과 규칙만 내주고, Claude Code나 Codex 같은 에이전트가 자기 모델로 검토한다. OCR 쪽에는 모델 설정이 필요 없다. `ocr review --preview`로 토큰을 쓰지 않고 검토 대상을 먼저 볼 수 있다.
+- **이번 주 변경:** [v1.14.0](https://github.com/alibaba/open-code-review/releases/tag/v1.14.0)(11-21)이 동작·영향 분석 옵션 `--analysis`와 심각도 순 정렬을 넣었다. 실패한 리뷰에 GitLab CI가 통과 표시를 달던 문제도 고쳤다. 결과는 JSON이나 SARIF로 받는다.
 
-**활용 가능성:** 에이전트로 웹 화면을 만드는 팀에 맞고, 서버 위주라면 얻을 것이 적다. 대안은 지원 브라우저와 금지 패턴을 프로젝트 규칙 파일에 직접 적는 것이다. Google이 설치 수, 에이전트 이름, 검색어 등 익명 정보를 모으며 `DISABLE_TELEMETRY=1`로 끈다. Claude Code 기본 마켓플레이스로 설치하면 v0.0.194에 머문다는 [이슈](https://github.com/GoogleChrome/modern-web-guidance-src/issues/3533)가 열려 있고, README는 `googlechrome` 마켓플레이스로 옮기라고 안내한다.
+**활용 가능성:** PR마다 같은 기준의 1차 리뷰를 CI에 붙이려는 팀에 맞는다. README에 따르면 자체 벤치마크 [AACR-Bench](https://github.com/alibaba/aacr-bench)(PR 200개)에서 Claude-4.6-Opus 기준 정밀도는 OCR 33.90%, Claude Code 7.23%였고 재현율은 20.00%와 28.90%였다. Alibaba가 만든 벤치마크이고 측정 버전은 v1.3.1이다. 놓치는 결함이 더 중요하면 코딩 에이전트에 직접 리뷰를 시키는 편이 낫다. FAQ에 따르면 diff를 설정한 모델로 보내며 비밀값을 가리는 기능은 없다. `.aws/credentials` 같은 파일이 제외 대상에 없다는 [이슈 #2096](https://github.com/alibaba/open-code-review/issues/2096)과, GitHub Action이 빈 범위를 검토하고 통과 요약을 남긴다는 [이슈 #2074](https://github.com/alibaba/open-code-review/issues/2074)가 열려 있다.
 
-**GitHub:** <https://github.com/GoogleChrome/modern-web-guidance-src>
+**GitHub:** <https://github.com/alibaba/open-code-review>
+
+### 3. mvanhorn/last30days-skill
+
+**한 주제의 최근 30일 반응을 Reddit·X·YouTube·HN·Polymarket 등에서 모아 출처 링크와 함께 요약하는 리서치 스킬이다.**
+
+이번 주 TOP 10에서 Star 증가가 가장 컸고(+4,898), 9개 재등장 프로젝트 중 지난주보다 증가 폭이 커진 유일한 프로젝트다. README에 따르면 Claude Code 플러그인 외에 `npx skills`로 Codex·Cursor 등에도 넣는다. 검색 계획과 최종 요약은 호스트 에이전트가 쓰고, 스킬의 엔진은 수집과 순위를 맡는다. MIT 라이선스이고 총 Star는 약 7만 7천 개다.
+
+**주요 특징**
+
+- **키 없이 시작:** Reddit 공개 JSON, HN, Polymarket, GitHub는 키가 필요 없고 YouTube는 로컬 `yt-dlp`를 쓴다. TikTok·Instagram 등은 유료 ScrapeCreators API(README: "10,000 free calls, then PAYG")를 거친다.
+- **실제 반응 수치:** 추천 수·좋아요·예측시장 확률로 순위를 매긴다. Reddit은 스레드를 다시 받아 실제 수치를 확인한다. 출처 표시는 별도 검증 단계가 아니라 `SKILL.md`의 규칙(인라인 인용, URL 추측 금지)이다.
+- **이번 주 변경:** [v4.7.0](https://github.com/mvanhorn/last30days-skill/releases/tag/v4.7.0)(11-26)에 SSRF·ReDoS·브라우저 쿠키 추출 등을 손본 보안 강화 PR 20여 개가 들어갔다. v4.8.0(11-27)은 중국 개발자 커뮤니티 Juejin을 선택형 소스로 추가했다.
+
+**활용 가능성:** 제품 반응이나 기술 동향을 자주 조사하는 사람에게 맞는다. 대안인 에이전트 기본 웹 검색은 반응 수치를 덜 반영한다. SECURITY.md에 따르면 텔레메트리는 없다. 다만 X를 무료로 쓰는 경로는 동의를 받아 브라우저의 X 로그인 쿠키(`auth_token`, `ct0`)를 읽고, Reddit 로그인 모드는 문서 스스로 약관 위반과 계정 위험을 경고한다. 주제가 회사 이름처럼 보이면 그 텍스트가 Wikidata로 자동 전송된다.
+
+**GitHub:** <https://github.com/mvanhorn/last30days-skill>
 
 ## 이번 주 GitHub 기술 트렌드
 
-### ① 웹 프런트엔드 작업의 각 단계에 에이전트 도구가 붙었다
+### ① 상위권이 고정되고, 관심은 빠른 갱신으로 이어진다
 
-시안은 stitch-skills, 구현 지식은 modern-web-guidance-src, 부품은 astryx, 실행 확인은 chrome-devtools-mcp, 완성된 에이전트를 화면에 붙이는 일은 ag-ui가 맡는다. Chrome 블로그는 modern-web-guidance와 chrome-devtools-mcp를 함께 쓰라고 권한다.
+재등장한 9개의 Star 증가 합계는 29,634개에서 17,394개로 줄었다. 대신 지난 글 이후 nod는 10번, plannotator는 6번, last30days-skill은 3번 릴리스했다. 새 출시보다 기존 도구의 갱신이 목록을 채운 주다.
 
-### ② 검토 방식이 따로 제품이 된다
+### ② 에이전트에게 행동을 맡기되 문턱을 둔다
 
-plannotator는 사람의 판단을 작업 중간에 끼워 넣는다. open-code-review는 파일 선택과 규칙 적용을 모델 대신 코드로 고정한다. open-code-review의 README는 같은 모델의 범용 에이전트보다 정밀도는 높고 재현율(실제 결함을 찾아내는 비율)은 낮다고 적었다.
+nod는 요청 범위 밖의 행동마다 승인을 받는다. plannotator의 Ship([v0.29.4](https://github.com/backnotprop/plannotator/releases/tag/v0.29.4))은 에이전트가 PR을 병합까지 맡는 기능인데 기본값이 꺼져 있다. 문턱의 높이는 아직 조정 중이다. nod에는 클릭마다 묻는다는 불만(#699)과 허용 규칙을 무시하고 묻는다는 보고(#1635)가 함께 열려 있다.
 
-### ③ 스킬이 코딩 밖으로 나간다
+### ③ 에이전트 도구 자체의 신뢰성이 이슈 목록에 드러난다
 
-last30days-skill은 최근 반응 조사를, claude-trading-skills는 투자 점검 절차를 스킬로 묶었다. 배포가 쉬워진 만큼 갱신이 문제다. modern-web-guidance의 버전 정체가 그 사례다.
+open-code-review의 빈 범위 통과 보고(#2074, #2075)와 비밀 경로 누락 이슈(#2096), nod의 출력 왜곡 보고(#1509), last30days-skill의 보안 강화 묶음(v4.7.0)이 같은 주에 나왔다. 검토하고 행동하는 도구도 따로 검증해야 한다.
 
 ## 개발·업무 활용 관점 평가
 
 | 프로젝트 | 활용 분야 | 검토 우선순위 | 이유 |
 |---|---|---|---|
-| modern-web-guidance-src | 웹 UI 개발 | 높음 | 설치 없이 `search`만 써 볼 수 있고 API 키가 필요 없다 |
-| plannotator | 계획·diff 검토 | 높음 | 쓰던 에이전트에 붙이고 로컬에서 돈다. 원격 모드는 주의 |
-| open-code-review | PR 리뷰 | 중간 | 위임 모드는 별도 모델 설정이 없다. 놓치는 결함을 먼저 재 본다 |
-| chrome-devtools-mcp | 웹 디버깅·성능 | 중간 | 브라우저 내용이 에이전트에 보이므로 전용 프로필을 쓴다 |
-| stitch-skills | 시안·시제품 | 낮음 | Stitch 설정과 API 키 관리가 먼저 필요하다 |
+| open-code-review | PR 1차 리뷰 | 높음 | `--preview`와 위임 모드로 비용 없이 시험할 수 있다. 빈 범위 통과 이슈는 확인한다 |
+| last30days-skill | 시장·반응 조사 | 중간 | 키 없이 시작할 수 있다. X 쿠키·Reddit 로그인 경로는 쓰지 않는 편이 낫다 |
+| chrome-devtools-mcp | 웹 디버깅 | 중간 | [v1.14.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.14.0)(11-24)에 네트워크 요청 차단 모킹이 들어갔다. 전용 브라우저 프로필을 쓴다 |
+| nod | 개인 웹 잡무 | 낮음 | research preview이고 사용 정보 수집이 기본으로 켜져 있다. 업무 계정 연결은 미룬다 |
 
-**이번 주 추천 프로젝트: modern-web-guidance-src.** 한 번의 검색으로 쓸모를 판단할 수 있고, 평가 과제와 결과를 공개한다. 브라우저 팀들이 함께 관리한다는 점도 크다. 설치는 배포용 저장소에서 한다.
+**이번 주 추천 프로젝트: open-code-review.** 위임 모드는 쓰던 코딩 에이전트의 모델을 그대로 써서 키를 따로 준비하지 않아도 된다. JSON·SARIF 출력과 GitHub Action·GitLab CI 예시가 있어 파이프라인에 붙이기 쉽다. README가 재현율이 낮다고 밝히니 사람 리뷰 대신이 아니라 1차 필터로 쓴다.
 
 ## 종합 분석 및 시사점
 
-**확인된 사실:** TOP 10 중 9개가 AI 에이전트 관련이다. 3개는 Google 계열 조직, 2개는 Meta와 Alibaba의 저장소다. 5개는 2026년에 만들어졌다. GitHub API 기준 라이선스는 Apache-2.0과 MIT가 5개씩이다(plannotator는 두 라이선스 중 고를 수 있다).
+**확인된 사실:** 10개 모두 AI 에이전트 관련이고 9개가 지난주에도 있었다. 이번 조회 때 트렌딩 페이지에는 저장소가 15개뿐이었다. GitHub API 기준 라이선스는 Apache-2.0 6개, MIT 4개이고, 6개가 2026년에 만들어졌다.
 
-**분석과 해석:** 기업이 자사 기술을 에이전트가 읽는 형태로 내놓는 흐름으로 읽힌다. 모델 성능보다 무엇을 읽히고 어떻게 검토하느냐가 차이를 만든다는 판단이 깔려 있다고 본다.
+**분석과 해석:** 큰 신작이 없는 주에 기존 프로젝트가 잦은 릴리스로 자리를 지킨 것으로 본다. 새로 오른 nod가 코딩이 아닌 일상 업무 에이전트라는 점은 에이전트 도구의 대상이 개발자 밖으로 넓어지는 신호로 읽힌다. 한 주 사례라 단정하기는 이르다.
 
-**실무적 제안:** 스킬을 들이기 전에 `SKILL.md`에서 권한, 키를 다루는 방식, 외부 전송을 먼저 읽는다. 버전을 고정하고 사용 정보 수집 설정을 확인한다. claude-trading-skills는 README가 투자 조언이 아니라고 밝히므로 점검 절차로만 쓴다. HermesEnabler는 시스템 설정 백업을 다루고 '사용자 책임'을 명시하니 업무 기기에는 설치하지 않는다.
+**실무적 제안:** 행동하는 에이전트는 전용 계정과 전용 브라우저 프로필로 시작하고, 사용 정보 수집과 외부 전송 설정을 먼저 확인한다. 리뷰 도구는 통과 표시만 믿지 말고 실제로 검토한 파일 수를 로그에서 본다. 릴리스가 잦은 도구는 버전을 고정한다.
 
-**남은 불확실성:** Star 증가는 관심의 크기일 뿐 사용량이나 품질이 아니다. 벤치마크는 재현하지 않았다. Stitch MCP 설정 문서는 스크립트로 그려져 본문을 읽지 못했고 요금과 사용 한도도 확인하지 못했다. 이 연재의 첫 글이라 지난주와 비교할 수 없다.
+**남은 불확실성:** Star 증가는 관심의 크기일 뿐 사용량이나 품질이 아니다. 벤치마크는 재현하지 않았다. nod 문서는 공식 사이트 대신 저장소의 문서 원본으로 읽었다. 트렌딩에 15개만 오른 이유는 모른다. 지난주와 조회 시각(14:29, 10:00)이 달라 주간 비교는 대략적이다.
 
 ## 참고자료
 
@@ -123,12 +125,12 @@ last30days-skill은 최근 반응 조사를, claude-trading-skills는 투자 점
 - [backnotprop/plannotator](https://github.com/backnotprop/plannotator)
 - [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
 - [GoogleChrome/modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src)
+- [n8n-io/nod](https://github.com/n8n-io/nod)
 - [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
 - [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
 - [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 - [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)
 - [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)
 - [meta/astryx](https://github.com/meta/astryx)
-- [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler)
 
-조사 및 확인일: 2026-11-23
+조사 및 확인일: 2026-11-30
